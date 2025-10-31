@@ -1,0 +1,32 @@
+{
+  "fieldSets": [
+    {
+      "fields": [
+        {
+          "name": "requestAttributeKey",
+          "type": "text",
+          "label": "Request Attribute Key",
+          "description": "Enter the request attribute key to read value from (e.g., userEmail)."
+        },
+        {
+          "name": "sessionAttributeKey",
+          "type": "text",
+          "label": "Session Attribute Key (Fallback)",
+          "description": "Optional. Will be used if request attribute is not available."
+        },
+        {
+          "name": "labelText",
+          "type": "text",
+          "label": "Field Label",
+          "defaultValue": "Session/Request Field"
+        },
+        {
+          "name": "placeholderText",
+          "type": "text",
+          "label": "Placeholder Text",
+          "defaultValue": "Value from request/session"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+.request-session-field-fragment {
+    margin-bottom: 1rem;
+}
+
+.request-session-field-fragment label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.request-session-field-fragment input[readonly] {
+    background-color: #f4f4f4;
+    color: #555;
+    cursor: not-allowed;
+}

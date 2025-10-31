@@ -1,0 +1,27 @@
+[#assign attributeValue = "" /]
+
+[#if request?? && configuration.requestAttributeKey?? && configuration.requestAttributeKey?has_content]
+    [#assign attributeValue = (request.getAttribute(configuration.requestAttributeKey)!)?string /]
+[/#if]
+
+
+[#if (!attributeValue?has_content) && themeDisplay??]
+    [#assign httpSession = themeDisplay.getRequest().getSession(false)! /]
+    [#if httpSession?? && configuration.sessionAttributeKey?? && configuration.sessionAttributeKey?has_content]
+        [#assign attributeValue = (httpSession.getAttribute(configuration.sessionAttributeKey)!)?string /]
+    [/#if]
+[/#if]
+
+<div class="request-session-field-fragment">
+    <label for="requestSessionFieldInput">
+        ${configuration.labelText! "Request/Session Field"}
+    </label>
+    <input 
+        id="requestSessionFieldInput"
+        type="text"
+        class="form-control"
+        value="${attributeValue!""}"
+        placeholder="${configuration.placeholderText!"Value from request/session"}"
+        readonly
+    />
+</div>
